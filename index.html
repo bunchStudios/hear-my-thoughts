@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#171012" />
+<meta name="description" content="A quiet place to put down what's been on your mind. Nothing you write here is saved." />
+<title>Hear My Thoughts</title>
+
+<!-- Inter: loaded reliably as the body-text fallback for Geist -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Atmosphere: fullscreen scene, slow cinematic zoom, soft readability overlay -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="bg-media" id="bgMedia">
+      <video
+        id="bgVideo"
+        class="bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      >
+        <source src="Bg_Assets/BG_primary.mp4" type="video/mp4" />
+      </video>
+      <img id="bgFallback" class="bg-fallback" src="Bg_Assets/thumbs/bg_primary.jpg" alt="" style="display: none;" />
+    </div>
+    <div class="bg-overlay"></div>
+    <div class="bg-vignette"></div>
+    <div class="sparkles" id="sparkles"></div>
+  </div>
+
+  <!-- Ambient loops: swapped per selection, gated by the master audio control. Not visible UI. -->
+  <audio id="ambienceAudio" loop preload="auto">
+    <source src="Audio_file/Ambience/Ambience_morning.wav" type="audio/wav" />
+  </audio>
+  <audio id="musicAudio" loop preload="auto">
+    <source src="Audio_file/Music/Piano.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- The experience itself -->
+  <main class="stage">
+
+    <header class="app-header">
+      <div class="wordmark" id="wordmark">
+        <span class="wordmark-dot"></span>
+        <span class="wordmark-text">Hear My Thoughts</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="quiet-btn" id="muteBtn" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="quiet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="icon-on" d="M4 9v6h3.2L12 19V5L7.2 9H4Z" />
+            <path class="icon-on" d="M15 9.5a4 4 0 0 1 0 5" />
+            <path class="icon-on" d="M17.6 7a7.5 7.5 0 0 1 0 10" />
+            <path class="icon-off" d="M4 9v6h3.2L12 19V5L7.2 9H4Z" />
+            <path class="icon-off" d="M15.5 9.5l4.5 4.5M20 9.5l-4.5 4.5" />
+          </svg>
+        </button>
+        <button type="button" class="quiet-btn" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Open atmosphere settings">
+          <svg class="quiet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="stage-center" id="stageCenter">
+
+      <!-- Headline + supporting line -->
+      <section class="hero" id="hero">
+        <h1 class="headline">A quiet place to put down<br />what's been on your mind.</h1>
+        <p class="supporting">You don't need the right words.<br />You can start anywhere.</p>
+      </section>
+
+      <!-- Breathing space -->
+      <div class="spacer" aria-hidden="true"></div>
+
+      <!-- The writing space -->
+      <div class="composer" id="composer">
+        <label class="sr-only" for="thought">What's been sitting with you today?</label>
+        <div class="composer-glass" id="composerGlass">
+          <div class="release-glow" id="releaseGlow" aria-hidden="true"></div>
+          <textarea
+            id="thought"
+            class="composer-input"
+            placeholder="What's been sitting with you today?"
+            rows="1"
+            maxlength="4000"
+          ></textarea>
+          <div class="release-progress" id="releaseProgress" aria-hidden="true">
+            <span>Letting go</span><span class="release-dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="release-message" id="releaseMessage" aria-live="polite">
+            <span class="release-message-primary" id="releaseMessagePrimary"></span>
+            <span class="release-message-secondary" id="releaseMessageSecondary"></span>
+          </div>
+        </div>
+
+        <div class="release-lines" id="releaseLines" aria-hidden="true"></div>
+        <div class="line-mirror" id="lineMirror" aria-hidden="true"></div>
+
+        <p class="privacy-note">Nothing you write here is saved.</p>
+
+        <button type="button" class="release-hold" id="releaseHold" aria-label="Hold, or focus and press space, to let this go">
+          <span class="release-hold-fill" id="releaseHoldFill" aria-hidden="true"></span>
+          <svg class="release-hold-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="M6 11l6-6 6 6" />
+          </svg>
+          <span class="release-hold-label">Hold to let go</span>
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Atmosphere: scene, ambience, and music — a right-side panel opened on demand -->
+  <div class="atmosphere-overlay" id="atmosphereOverlay" aria-hidden="true">
+    <div class="atmosphere-backdrop" id="atmosphereBackdrop"></div>
+    <div class="atmosphere-panel" role="dialog" aria-modal="true" aria-label="Atmosphere">
+      <div class="atmosphere-header">
+        <span class="atmosphere-title">Atmosphere</span>
+        <button type="button" class="atmosphere-close" id="atmosphereClose" aria-label="Close atmosphere settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="atmosphere-scroll">
+        <div class="atmosphere-section">
+          <span class="atmosphere-label">Themes</span>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+
+        <div class="atmosphere-divider">
+          <span class="atmosphere-label">Custom</span>
+        </div>
+
+        <div class="atmosphere-section">
+          <span class="atmosphere-sublabel">Scene</span>
+          <div class="scene-grid" id="sceneGrid"></div>
+        </div>
+
+        <div class="atmosphere-section">
+          <div class="settings-row">
+            <span class="atmosphere-sublabel">Ambience</span>
+            <button type="button" class="mini-toggle" id="ambienceToggle" aria-pressed="true" aria-label="Toggle ambience">
+              <span class="mini-toggle-track"><span class="mini-toggle-knob"></span></span>
+            </button>
+          </div>
+          <input type="range" class="settings-slider" id="audioVolume" min="0" max="100" value="20" aria-label="Ambience volume" />
+          <div class="track-list" id="ambienceList"></div>
+        </div>
+
+        <div class="atmosphere-section">
+          <div class="settings-row">
+            <span class="atmosphere-sublabel">Music</span>
+            <button type="button" class="mini-toggle" id="musicToggle" aria-pressed="false" aria-label="Toggle music">
+              <span class="mini-toggle-track"><span class="mini-toggle-knob"></span></span>
+            </button>
+          </div>
+          <input type="range" class="settings-slider" id="musicVolume" min="0" max="100" value="45" aria-label="Music volume" />
+          <div class="track-list" id="trackList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
