@@ -20,3 +20,10 @@ export const geistMono = localFont({
   weight: "100 900",
   display: "swap",
 })
+
+export const shantell = localFont({
+  src: "../app/fonts/ShantellSans.woff2",
+  variable: "--font-shantell",
+  weight: "300 800",
+  display: "swap",
+})

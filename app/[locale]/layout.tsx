@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import "../globals.css"
-import { bricolage, geist, geistMono } from "@/lib/fonts"
+import { bricolage, geist, geistMono, shantell } from "@/lib/fonts"
 import { LOCALES, LOCALE_INFO, isLocale } from "@/lib/locale"
 import { MainLayout } from "@/layouts/MainLayout"
 
@@ -19,7 +19,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   return (
-    <html lang={LOCALE_INFO[locale].hreflang} className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang={LOCALE_INFO[locale].hreflang} className={`${bricolage.variable} ${geist.variable} ${geistMono.variable} ${shantell.variable}`}>
       <body className="min-h-dvh">
         <MainLayout locale={locale}>{children}</MainLayout>
       </body>

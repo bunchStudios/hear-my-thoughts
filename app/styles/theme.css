@@ -17,6 +17,13 @@
   --secondary: #ebe7de;
   --secondary-foreground: #141414;
 
+  /* Doodle palette — section bands, stickers, doodles. Tomato stays the lead accent. */
+  --doodle-yellow: #ffe45c;
+  --doodle-lime: #c9e46f;
+  --doodle-pink: #ffc2d1;
+  --doodle-sky: #9fd0ff;
+  --doodle-lilac: #cdb8ff;
+
   --success: #2f7d4f;
   --destructive: #c4321b;
 

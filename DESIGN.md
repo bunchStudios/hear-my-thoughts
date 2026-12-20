@@ -1,6 +1,6 @@
 # DESIGN.md — Hear My Thoughts
 
-Direction: **Desk buddy** (approved 2026-12-20). Minimal, clean store in the spirit of DailyObjects, Gen Z through one accent colour and a small horse mascot.
+Direction: **Desk buddy → Doodle, slightly brutalist** (updated 2026-12-21). Same structure and interactions as the clean DailyObjects-style store, dressed in a hand-drawn doodle layer: ink outlines with hard offset shadows, wavy section edges, stickers, tape and scribbles, and a small doodle palette around the tomato accent. Reference for mood only (not copied): nehadoodlesmerch.com.
 
 ## Principles
 1. **Products carry the colour.** Chrome is off-white + ink; product covers and inside pages are the only large colour areas.
@@ -22,10 +22,18 @@ Direction: **Desk buddy** (approved 2026-12-20). Minimal, clean store in the spi
 
 Accent pick: tomato over sunflower (side-by-side 2026-12-20). Tomato reads stronger on off-white; contrast handled by ink text on tomato and ink primary buttons.
 
+## Doodle layer
+- **Brutal surfaces:** `brutal` (2px ink border + 4px hard shadow), `brutal-sm`, `brutal-hover` (lift on hover, press on click). Buttons carry the same hard shadow (tomato behind ink buttons).
+- **Doodle palette** (bands, wells, stickers only): yellow #FFE45C, lime #C9E46F, pink #FFC2D1, sky #9FD0FF, lilac #CDB8FF. Tomato stays the lead accent.
+- **Kit:** `components/art/Doodles.tsx` — Sparkle, Star, Squiggle, CurlyArrow, Heart, Scribble (hand underline), Sticker (scalloped badge), Tape, WavyEdge. All original drawings.
+- **Handwriting:** Shantell Sans (`font-hand`) for eyebrows, notes, ticker, announcement bar. Never for body copy or prices.
+- **Rhythm:** paper → yellow ticker → ink band → paper → lime band → pink panel → paper → tomato CTA → ink footer, joined by wavy edges.
+
 ## Type
 - **Headings:** Bricolage Grotesque 700, tight tracking (-0.03em), balanced wrap.
 - **UI/body:** Geist 400/500.
-- **Specs, eyebrows, labels:** Geist Mono, uppercase eyebrows at 0.72rem / 0.08em.
+- **Hand notes:** Shantell Sans (subset woff2).
+- **Specs, labels:** Geist Mono, uppercase eyebrows at 0.72rem / 0.08em.
 - Fonts are self-hosted in `app/fonts/` (next/font/local).
 
 ## Shape & depth

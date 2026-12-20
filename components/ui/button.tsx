@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground font-semibold hover:bg-primary/85",
+          "bg-primary text-primary-foreground font-semibold border-2 border-foreground shadow-[3px_3px_0_var(--accent)] transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_var(--accent)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
         accent:
-          "bg-accent text-accent-foreground font-semibold hover:bg-accent/90",
+          "bg-accent text-accent-foreground font-semibold border-2 border-foreground shadow-[3px_3px_0_var(--foreground)] transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_var(--foreground)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
         secondary:
           "bg-secondary text-secondary-foreground font-medium hover:bg-secondary/70",
         outline:
-          "border-border bg-transparent text-foreground font-medium hover:border-foreground",
+          "border-2 border-foreground bg-surface text-foreground font-semibold shadow-[3px_3px_0_var(--foreground)] transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_var(--foreground)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
         ghost:
           "bg-transparent text-foreground hover:bg-secondary",
         destructive:

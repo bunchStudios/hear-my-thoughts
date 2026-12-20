@@ -8,7 +8,7 @@ export function PaperProof({ locale }: { locale: Locale }) {
   return (
     <section className="container-page grid gap-12 py-24 lg:grid-cols-[1fr_1.2fr] lg:items-center">
       <div className="flex flex-col items-start gap-5">
-        <p className="eyebrow text-muted-foreground">Our paper</p>
+        <p className="font-hand text-lg font-semibold text-accent">our paper</p>
         <h2 className="text-4xl font-bold md:text-5xl">The paper weight is on every product. So is the pen test.</h2>
         <p className="max-w-[46ch] text-muted-foreground">
           Each product lists its own paper weight. We test each paper with gel, ballpoint, fineliner and fountain pen and photograph the back of the page.
@@ -27,7 +27,7 @@ export function PaperProof({ locale }: { locale: Locale }) {
 function PenSheet({ side }: { side: "Front" | "Back" }) {
   const back = side === "Back"
   return (
-    <div className="flex flex-col gap-4 rounded-lg border bg-surface p-5">
+    <div className="flex flex-col gap-4 rounded-lg bg-surface p-5 brutal">
       <p className="eyebrow text-muted-foreground">{side}</p>
       {PENS.map((pen, i) => (
         <div key={pen} className="flex flex-col gap-1.5">

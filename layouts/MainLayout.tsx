@@ -9,7 +9,7 @@ export function MainLayout({ locale, children }: { locale: Locale; children: Rea
   return (
     <>
       <SiteHeader locale={locale} />
-      <main id="main">{children}</main>
+      <main id="main" className="overflow-x-clip">{children}</main>
       <SiteFooter locale={locale} />
       <CartDrawer />
       <Toaster position="bottom-center" />

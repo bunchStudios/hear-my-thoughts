@@ -18,6 +18,11 @@
   --color-accent-soft: var(--accent-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-doodle-yellow: var(--doodle-yellow);
+  --color-doodle-lime: var(--doodle-lime);
+  --color-doodle-pink: var(--doodle-pink);
+  --color-doodle-sky: var(--doodle-sky);
+  --color-doodle-lilac: var(--doodle-lilac);
   --color-success: var(--success);
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
@@ -31,6 +36,7 @@
   --font-sans: var(--font-geist);
   --font-heading: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-shantell);
 
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
@@ -66,4 +72,48 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes drift-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+@keyframes float-a {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(-1.4deg); }
+}
+
+/* Slightly brutalist doodle surfaces: ink outline + hard offset shadow. */
+@utility brutal {
+  border: 2px solid var(--foreground);
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+@utility brutal-sm {
+  border: 2px solid var(--foreground);
+  box-shadow: 2px 2px 0 var(--foreground);
+}
+@utility brutal-hover {
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--foreground); }
+  }
+  &:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--foreground); }
+}
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-variation-settings: "BNCE" 40, "INFM" 30;
+  letter-spacing: 0;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
 }

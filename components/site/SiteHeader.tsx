@@ -10,8 +10,8 @@ import { Wordmark } from "@/components/site/Wordmark"
 export function SiteHeader({ locale }: { locale: Locale }) {
   const info = LOCALE_INFO[locale]
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
-      <p className="bg-foreground py-2 text-center text-xs text-primary-foreground">
+    <header className="sticky top-0 z-40 border-b-2 border-foreground bg-background/95 backdrop-blur-md">
+      <p className="border-b-2 border-foreground bg-doodle-yellow py-2 text-center font-hand text-sm font-semibold">
         {info.dutiesIncluded ? "Duties and taxes included · " : "Pay with UPI · "}
         Free shipping over {formatMoney(info.freeShippingFrom, locale)}
       </p>
