@@ -1,0 +1,32 @@
+/* Hear My Thoughts — the ONLY place colour values live. Names are stable contracts. */
+:root {
+  --background: #f6f4ef;          /* off-white paper */
+  --foreground: #141414;          /* ink */
+  --surface: #ffffff;             /* cards, drawers */
+  --surface-sunk: #eeebe3;        /* image wells, product stage */
+  --muted-foreground: #5c5850;    /* secondary text (7.1:1 on background) */
+  --subtle-foreground: #8a857b;   /* captions only, ≥ 14px */
+  --border: #dfdad0;
+  --border-strong: #141414;
+
+  --primary: #141414;             /* main buttons: ink */
+  --primary-foreground: #f6f4ef;
+  --accent: #ff5a36;              /* tomato — mascot, tags, highlights; never body text */
+  --accent-foreground: #141414;   /* ink on tomato = 6.2:1 */
+  --accent-soft: #ffe3da;
+  --secondary: #ebe7de;
+  --secondary-foreground: #141414;
+
+  --success: #2f7d4f;
+  --destructive: #c4321b;
+
+  --ring: #ff5a36;
+  --radius: 14px;
+
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --muted: #ebe7de;
+  --input: #dfdad0;
+}
