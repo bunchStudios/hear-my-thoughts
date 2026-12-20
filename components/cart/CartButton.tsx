@@ -14,7 +14,7 @@ export function CartButton() {
     <Button variant="ghost" size="icon" onClick={open} aria-label={`Cart, ${shown} items`} className="relative">
       <ShoppingBag className="size-[18px]" />
       {shown > 0 && (
-        <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-accent font-mono text-[10px] font-semibold text-accent-foreground">
+        <span className="absolute top-0.5 right-0.5 flex size-[18px] items-center justify-center rounded-full border-2 border-foreground bg-accent text-[10px] font-bold text-accent-foreground tabular">
           {shown}
         </span>
       )}

@@ -29,6 +29,14 @@ Accent pick: tomato over sunflower (side-by-side 2026-12-20). Tomato reads stron
 - **Handwriting:** Shantell Sans (`font-hand`) for eyebrows, notes, ticker, announcement bar. Never for body copy or prices.
 - **Rhythm:** paper → yellow ticker → ink band → paper → lime band → pink panel → paper → tomato CTA → ink footer, joined by wavy edges.
 
+## Rules from the polish pass (2026-12-21)
+- No kicker/eyebrow labels above section headings; headings carry themselves. Handwritten notes sit beside or below content, never as a label above a heading.
+- No decorative section numbers.
+- Badges (new, few left, sold out) are handwritten pills with an ink outline.
+- Prices and counts use tabular numerals (`tabular`).
+- Browser surfaces are themed: yellow selection, tomato caret/accent-color, ink scrollbar, 3px ink focus outline (yellow on dark sections).
+- Captions use `subtle-foreground` (#6F6A60, 4.9:1); tomato is never used for text on paper (2.8:1).
+
 ## Type
 - **Headings:** Bricolage Grotesque 700, tight tracking (-0.03em), balanced wrap.
 - **UI/body:** Geist 400/500.

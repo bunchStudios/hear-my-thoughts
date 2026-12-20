@@ -18,7 +18,7 @@ export default async function CompareLayoutsPage({ params }: PageProps<"/[locale
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   return (
-    <div className="container-page pt-12">
+    <div className="container-page pt-12 pb-28">
       <header className="mb-14 flex max-w-3xl flex-col gap-4">
         <h1 className="text-5xl font-bold md:text-7xl">Which layout fits how you plan?</h1>
         <p className="text-lg text-muted-foreground">A planner that fights how your week works is easy to give up on. Match the layout to your week first.</p>

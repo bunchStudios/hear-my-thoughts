@@ -8,7 +8,6 @@ export function Reviews() {
       <div className="grid gap-10 overflow-hidden rounded-xl bg-doodle-pink p-6 brutal md:p-12 lg:grid-cols-[1fr_1.6fr]">
         <div className="flex flex-col justify-between gap-8">
           <div className="flex flex-col gap-4">
-            <p className="font-hand text-lg font-semibold">from people who plan with us</p>
             <h2 className="text-4xl font-bold md:text-5xl">Notes from the first pages.</h2>
             {!REVIEWS_ARE_REAL && (
               <p className="rounded-lg border-2 border-dashed border-foreground bg-surface/60 px-4 py-3 text-sm">

@@ -14,7 +14,7 @@ export function CartLineItem({ item, locale }: { item: Item; locale: Locale }) {
   const remove = useCartStore((s) => s.remove)
   return (
     <li className="flex gap-4 py-5">
-      <CoverArt product={item.product} cover={item.cover} className="aspect-square w-20 shrink-0 rounded-md" />
+      <CoverArt product={item.product} cover={item.cover} className="aspect-square w-20 shrink-0 rounded-md border-2 border-foreground" />
       <div className="flex flex-1 flex-col gap-1">
         <div className="flex justify-between gap-2">
           <p className="font-medium leading-tight">{item.product.name}</p>
@@ -24,7 +24,7 @@ export function CartLineItem({ item, locale }: { item: Item; locale: Locale }) {
         </div>
         <p className="text-xs text-muted-foreground">{item.cover.name} · {item.product.size} · {item.product.binding}</p>
         <div className="mt-auto flex items-center justify-between pt-2">
-          <div className="flex items-center rounded-full border">
+          <div className="flex items-center rounded-full border-2 border-foreground">
             <Button variant="ghost" size="icon-sm" aria-label="Decrease quantity" disabled={item.qty <= 1} onClick={() => setQty(item.slug, item.coverId, item.qty - 1)}>
               <Minus className="size-3.5" />
             </Button>
@@ -33,7 +33,7 @@ export function CartLineItem({ item, locale }: { item: Item; locale: Locale }) {
               <Plus className="size-3.5" />
             </Button>
           </div>
-          <span className="font-medium">{formatMoney(item.lineTotal, locale)}</span>
+          <span className="tabular font-semibold">{formatMoney(item.lineTotal, locale)}</span>
         </div>
       </div>
     </li>

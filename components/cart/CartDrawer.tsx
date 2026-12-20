@@ -20,8 +20,8 @@ export function CartDrawer() {
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
-      <SheetContent side="right" className="w-full gap-0 bg-background sm:max-w-md">
-        <SheetHeader className="border-b px-6 py-5">
+      <SheetContent side="right" className="w-full gap-0 border-l-2 border-foreground bg-background sm:max-w-md">
+        <SheetHeader className="border-b-2 border-foreground px-6 py-5">
           <SheetTitle className="font-heading text-xl font-bold">
             Your cart {count > 0 && <span className="font-sans text-sm font-normal text-muted-foreground">({count})</span>}
           </SheetTitle>
@@ -30,7 +30,8 @@ export function CartDrawer() {
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
             <Mascot pose="sleep" className="w-40" />
-            <p className="font-heading text-xl font-bold">Your cart is empty.</p>
+            <p className="font-heading text-2xl font-bold">Your cart is empty.</p>
+            <p className="-mt-2 font-hand text-base">the horse is napping until you pick something</p>
             <Button render={<Link href={`/${locale}/planners`} />} onClick={() => setOpen(false)} nativeButton={false}>
               Pick your layout
             </Button>
@@ -43,10 +44,10 @@ export function CartDrawer() {
                 <CartLineItem key={`${item.slug}-${item.coverId}`} item={item} locale={locale} />
               ))}
             </ul>
-            <SheetFooter className="gap-3 border-t bg-surface px-6 py-5">
+            <SheetFooter className="gap-3 border-t-2 border-foreground bg-surface px-6 py-5">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm">Subtotal</span>
-                <span className="font-heading text-xl font-bold">{formatMoney(subtotal, locale)}</span>
+                <span className="tabular font-heading text-2xl font-bold">{formatMoney(subtotal, locale)}</span>
               </div>
               <p className="text-xs text-muted-foreground">
                 {info.dutiesIncluded ? "Shipping and duties calculated at checkout." : "Shipping calculated at checkout. Prices include GST."}

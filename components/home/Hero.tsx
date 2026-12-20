@@ -13,21 +13,21 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <section className="container-page grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[1fr_1.1fr] lg:pt-16">
       <div className="relative flex flex-col items-start gap-6">
-        <p className="rotate-[-1.5deg] rounded-full border-2 border-foreground bg-doodle-pink px-3 py-1 font-hand text-sm font-semibold">
-          planners, notebooks & diaries · made in India
-        </p>
-        <h1 className="text-[clamp(3rem,7vw,6.25rem)] leading-[0.92] font-bold">
+        <h1 className="text-[clamp(3rem,7vw,6rem)] leading-[0.92] font-bold">
           The planner you&apos;ll <Scribble>actually</Scribble> finish.
         </h1>
         <p className="max-w-[44ch] text-lg text-muted-foreground">
           Undated planners with the inside pages shown before you buy, and the paper weight listed on every product.{" "}
           {info.dutiesIncluded ? "Shipped from India with duties included." : "Pay with UPI."}
         </p>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <Button size="lg" render={<Link href="#layouts" />} nativeButton={false}>Pick your layout</Button>
           <Button size="lg" variant="outline" render={<Link href={`/${locale}/compare-layouts`} />} nativeButton={false}>Compare layouts</Button>
         </div>
-        <Star className="absolute -top-6 right-[8%] hidden w-10 animate-[wiggle_3s_ease-in-out_infinite] motion-reduce:animate-none md:block" />
+        <p className="flex items-center gap-2 font-hand text-base font-semibold">
+          <Heart className="w-5" /> planners, notebooks &amp; diaries, made in India
+        </p>
+        <Star className="absolute -top-2 right-[6%] hidden w-10 rotate-12 md:block" />
       </div>
 
       <div className="relative aspect-[5/4] w-full rounded-xl bg-doodle-sky brutal">
@@ -40,7 +40,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <Mascot className="absolute -top-10 right-[14%] w-[22%] animate-[bob_3.2s_ease-in-out_infinite] motion-reduce:animate-none" title="Hear My Thoughts horse" />
         <Sparkle className="absolute top-[4%] right-[42%] w-6 text-accent" />
         <Sparkle className="absolute top-[14%] right-[6%] w-4 text-foreground" />
-        <Heart className="absolute bottom-[30%] left-[2%] w-8 -rotate-12" />
+        
         <Sticker className="absolute -bottom-8 -left-6 size-28 md:size-32" spin>start any day!</Sticker>
         <p className="absolute right-[38%] -bottom-12 hidden rotate-[-4deg] font-hand text-lg font-semibold md:block">no wasted pages</p>
         <CurlyArrow className="absolute right-[30%] -bottom-6 hidden w-16 rotate-[200deg] md:block" />

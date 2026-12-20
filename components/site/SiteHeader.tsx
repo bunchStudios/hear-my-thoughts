@@ -10,6 +10,10 @@ import { Wordmark } from "@/components/site/Wordmark"
 export function SiteHeader({ locale }: { locale: Locale }) {
   const info = LOCALE_INFO[locale]
   return (
+    <>
+    <a href="#main" className="sr-only z-50 rounded-full bg-foreground px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      Skip to content
+    </a>
     <header className="sticky top-0 z-40 border-b-2 border-foreground bg-background/95 backdrop-blur-md">
       <p className="border-b-2 border-foreground bg-doodle-yellow py-2 text-center font-hand text-sm font-semibold">
         {info.dutiesIncluded ? "Duties and taxes included · " : "Pay with UPI · "}
@@ -22,7 +26,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </Link>
         <nav aria-label="Main" className="hidden flex-1 items-center gap-7 text-sm lg:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={`/${locale}/${item.href}`} className="text-foreground/80 transition-colors hover:text-foreground">
+            <Link key={item.href} href={`/${locale}/${item.href}`} className="font-medium decoration-accent decoration-wavy underline-offset-[6px] transition-colors hover:underline">
               {item.label}
             </Link>
           ))}
@@ -36,5 +40,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </div>
       </div>
     </header>
+    </>
   )
 }

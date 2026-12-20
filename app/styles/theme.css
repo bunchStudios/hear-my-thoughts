@@ -5,7 +5,7 @@
   --surface: #ffffff;             /* cards, drawers */
   --surface-sunk: #eeebe3;        /* image wells, product stage */
   --muted-foreground: #5c5850;    /* secondary text (7.1:1 on background) */
-  --subtle-foreground: #8a857b;   /* captions only, ≥ 14px */
+  --subtle-foreground: #6f6a60;   /* captions (4.9:1 on background) */
   --border: #dfdad0;
   --border-strong: #141414;
 

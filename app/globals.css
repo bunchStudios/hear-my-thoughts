@@ -52,7 +52,12 @@
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.03em; text-wrap: balance; }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--foreground); outline-offset: 3px; border-radius: 4px; }
+  .bg-foreground :focus-visible, footer :focus-visible { outline-color: var(--doodle-yellow); }
+  ::selection { background: var(--doodle-yellow); color: var(--foreground); }
+  html { caret-color: var(--accent); scrollbar-color: var(--foreground) var(--background); accent-color: var(--accent); }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+  .tabular { font-variant-numeric: tabular-nums; }
 }
 
 @utility eyebrow {

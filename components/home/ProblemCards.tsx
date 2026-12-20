@@ -28,7 +28,6 @@ export function ProblemCards() {
   return (
     <section className="container-page py-24">
       <Reveal className="mb-12 flex max-w-3xl flex-col gap-4">
-        <p className="font-hand text-lg font-semibold text-accent">why planners get abandoned</p>
         <h2 className="text-4xl font-bold md:text-6xl">Planners get abandoned for the same three reasons.</h2>
         <p className="text-lg text-muted-foreground">The planner reviews we read kept coming back to these. We built around them.</p>
       </Reveal>
@@ -36,11 +35,7 @@ export function ProblemCards() {
         {PROBLEMS.map((p, i) => (
           <li key={p.n}>
             <Reveal delay={i * 90} className={["flex h-full flex-col gap-6 rounded-xl bg-surface p-6 brutal", i === 1 ? "md:translate-y-4 md:rotate-1" : i === 2 ? "md:-rotate-1" : "md:rotate-[-0.6deg]"].join(" ")}>
-              <div className="flex items-start justify-between">
-                <span className="font-hand text-5xl font-bold">{p.n}</span>
-                <Squiggle className="mt-4 w-16 text-accent" />
-              </div>
-              <div className={`flex h-36 items-center justify-center rounded-lg border-2 border-foreground ${WELLS[i]}`}>{p.visual}</div>
+              <div className={`relative flex h-40 items-center justify-center rounded-lg border-2 border-foreground ${WELLS[i]}`}>{p.visual}<Squiggle className="absolute top-3 right-3 w-12 text-foreground/70" /></div>
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl font-bold">{p.title}</h3>
                 <p className="text-sm text-muted-foreground">{p.body}</p>

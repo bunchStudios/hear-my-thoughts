@@ -28,7 +28,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/p/[sl
   const related = PRODUCTS.filter((p) => p.slug !== product.slug && p.category !== product.category).slice(0, 4)
 
   return (
-    <div className="container-page pt-8">
+    <div className="container-page pt-8 pb-28">
       <nav aria-label="Breadcrumb" className="mb-6 font-mono text-xs text-muted-foreground">
         <Link href={`/${locale}`} className="hover:text-foreground">Home</Link> /{" "}
         <Link href={`/${locale}/${product.category}`} className="hover:text-foreground">{CATEGORY_INFO[product.category].title}</Link> /{" "}

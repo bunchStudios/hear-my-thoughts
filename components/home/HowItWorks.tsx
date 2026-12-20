@@ -44,7 +44,6 @@ export function HowItWorks({ locale }: { locale: Locale }) {
     <section className="bg-doodle-lime py-24">
       <div className="container-page">
         <div className="mb-14 flex max-w-3xl flex-col gap-4">
-          <p className="font-hand text-lg font-semibold">how ordering works</p>
           <h2 className="text-4xl font-bold md:text-6xl">From checkout to your first page.</h2>
         </div>
         <div className="grid gap-12 lg:grid-cols-2">
@@ -68,10 +67,10 @@ export function HowItWorks({ locale }: { locale: Locale }) {
                   <s.icon className="size-5" />
                 </span>
                 <div className={cn("flex flex-col gap-2 transition-opacity duration-300", i === active ? "opacity-100" : "lg:opacity-45")}>
-                  <span className="eyebrow text-foreground/70">Step {i + 1} · {s.when}</span>
+                  <span className="font-hand text-base font-semibold">step {i + 1} · {s.when}</span>
                   <h3 className="text-3xl font-bold">{s.title}</h3>
                   <p className="max-w-[46ch] text-foreground/75">{s.body}</p>
-                  <OrderCard steps={steps} active={i} className="mt-4 lg:hidden" />
+                  <OrderCard steps={steps} active={i} compact className="mt-4 lg:hidden" />
                 </div>
               </li>
             ))}
@@ -87,7 +86,7 @@ export function HowItWorks({ locale }: { locale: Locale }) {
   )
 }
 
-function OrderCard({ steps, active, className }: { steps: Step[]; active: number; className?: string }) {
+function OrderCard({ steps, active, className, compact = false }: { steps: Step[]; active: number; className?: string; compact?: boolean }) {
   const step = steps[active]
   return (
     <div className={cn("overflow-hidden rounded-xl bg-background brutal", className)}>
@@ -95,10 +94,10 @@ function OrderCard({ steps, active, className }: { steps: Step[]; active: number
         <span className="font-mono text-xs text-muted-foreground">Order #HMT-[0000]</span>
         <span className="eyebrow rounded-full border-2 border-foreground bg-accent px-2.5 py-1 text-[10px] text-accent-foreground">{step.status}</span>
       </div>
-      <div className="flex items-center justify-center border-b-2 border-foreground bg-doodle-yellow py-8">
-        <Mascot key={`${active}-${step.pose}`} pose={step.pose} className="w-40 animate-in fade-in-0 zoom-in-95 duration-300 lg:w-52" />
+      <div className={cn("flex items-center justify-center bg-doodle-yellow", compact ? "py-3" : "border-b-2 border-foreground py-8")}>
+        <Mascot key={`${active}-${step.pose}`} pose={step.pose} className={cn("animate-in fade-in-0 zoom-in-95 duration-300", compact ? "w-24" : "w-52")} />
       </div>
-      <ol className="flex flex-col gap-0 px-6 py-5">
+      <ol className={cn("flex-col gap-0 px-6 py-5", compact ? "hidden" : "flex")}>
         {steps.map((s, i) => (
           <li key={s.status} className="flex items-center gap-3 py-1.5 text-sm">
             <span

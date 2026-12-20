@@ -52,7 +52,6 @@ export function InsideBento({ locale }: { locale: string }) {
     <section id="layouts" className="container-page scroll-mt-28 py-24">
       <Reveal className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="flex max-w-2xl flex-col gap-4">
-          <p className="font-hand text-lg font-semibold text-accent">pick your layout</p>
           <h2 className="text-4xl font-bold md:text-6xl">See the pages before you pick.</h2>
         </div>
         <div className="flex gap-1 overflow-x-auto rounded-full bg-surface p-1 brutal-sm" role="tablist" aria-label="Layouts">
@@ -86,8 +85,7 @@ export function InsideBento({ locale }: { locale: string }) {
           ))}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <div className="flex flex-col justify-between gap-6 rounded-xl bg-accent p-6 text-accent-foreground brutal">
-            <p className="eyebrow">{tab.title}</p>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-accent p-6 text-accent-foreground brutal">
             <p className="font-heading text-3xl leading-tight font-bold">{tab.line}</p>
             <Button variant="default" className="self-start" render={<Link href={`/${locale}/${tab.href}`} />} nativeButton={false}>
               Shop {tab.title.toLowerCase()}

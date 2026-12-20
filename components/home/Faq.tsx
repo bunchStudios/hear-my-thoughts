@@ -15,12 +15,11 @@ export function Faq({ locale }: { locale: Locale }) {
   return (
     <section className="container-page grid gap-10 py-24 lg:grid-cols-[1fr_1.4fr]">
       <div className="flex flex-col gap-4">
-        <p className="font-hand text-lg font-semibold text-accent">questions?</p>
         <h2 className="text-4xl font-bold md:text-5xl">Before you order.</h2>
       </div>
       <Accordion className="flex flex-col gap-3">
         {items.map((item) => (
-          <AccordionItem key={item.q} value={item.q} className="rounded-xl bg-surface px-5 brutal-sm not-last:border-b-2">
+          <AccordionItem key={item.q} value={item.q} className="rounded-xl bg-surface px-5 brutal-sm not-last:border-2">
             <AccordionTrigger className="py-5 text-left text-lg font-medium">{item.q}</AccordionTrigger>
             <AccordionContent>
               <p className="max-w-[60ch] pb-5 text-muted-foreground">{item.a}</p>

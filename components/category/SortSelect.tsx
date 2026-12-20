@@ -18,7 +18,7 @@ export function SortSelect({ value }: { value: Sort }) {
   }
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger aria-label="Sort products" className="h-9 rounded-full text-sm">
+      <SelectTrigger aria-label="Sort products" className="h-9 rounded-full border-2 border-foreground bg-surface text-sm font-medium">
         <SelectValue>{(v: Sort) => `Sort: ${SORTS.find((s) => s.value === v)?.label}`}</SelectValue>
       </SelectTrigger>
       <SelectContent>

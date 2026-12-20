@@ -5,7 +5,7 @@ import type { Product } from "@/lib/catalog"
 export function ProductDetails({ product, locale }: { product: Product; locale: Locale }) {
   const info = LOCALE_INFO[locale]
   return (
-    <Accordion className="border-t">
+    <Accordion className="border-t-2 border-foreground">
       <AccordionItem value="specs">
         <AccordionTrigger className="py-5 text-base">Specs</AccordionTrigger>
         <AccordionContent>

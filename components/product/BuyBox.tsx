@@ -22,9 +22,9 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
       <div className="flex flex-col gap-3">
         <div className="flex gap-2"><StockTag stock={product.stock} /></div>
         <h1 className="text-4xl leading-[0.95] font-bold md:text-5xl">{product.name}</h1>
-        <p className="font-mono text-sm text-muted-foreground">{product.size} · {product.binding} · {product.pages} pages · {product.gsm} gsm</p>
+        <p className="font-mono text-sm text-muted-foreground tabular">{product.size} · {product.binding} · {product.pages} pages · {product.gsm} gsm</p>
         <p className="flex items-baseline gap-3">
-          <span className="font-heading text-3xl font-bold">{formatMoney(product.price[locale], locale)}</span>
+          <span className="tabular font-heading text-4xl font-bold">{formatMoney(product.price[locale], locale)}</span>
           <span className="text-sm text-muted-foreground">{info.dutiesIncluded ? "Duties and taxes included" : "Inclusive of GST"}</span>
         </p>
       </div>
@@ -32,7 +32,7 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
       <p className="max-w-[52ch] text-muted-foreground">{product.blurb}</p>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-sm">Cover: <strong>{cover.name}</strong></legend>
+        <legend className="mb-3 text-sm">Cover: <span className="font-hand text-base font-bold">{cover.name}</span></legend>
         <div className="flex flex-wrap gap-2.5" role="radiogroup" aria-label="Cover colour">
           {product.covers.map((c) => (
             <Button
@@ -43,8 +43,8 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
               aria-label={c.name}
               onClick={() => setCover(c.id)}
               className={cn(
-                "size-10 rounded-full p-0 ring-offset-2 ring-offset-background hover:opacity-90",
-                c.id === cover.id ? "ring-2 ring-foreground" : "ring-1 ring-foreground/15",
+                "size-10 rounded-full border-2 border-foreground p-0 transition-transform hover:opacity-90",
+                c.id === cover.id ? "-translate-y-0.5 shadow-[2px_3px_0_var(--foreground)]" : "",
               )}
               style={{ backgroundColor: c.hex }}
             />
@@ -53,7 +53,7 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
       </fieldset>
 
       <div className="flex gap-3">
-        <div className="flex items-center rounded-full border">
+        <div className="flex items-center rounded-full border-2 border-foreground bg-surface">
           <Button variant="ghost" size="icon" aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty((q) => q - 1)}>
             <Minus className="size-4" />
           </Button>
@@ -71,7 +71,7 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
         <Truck className="size-4" aria-hidden />
         Ships in [2–3] days. Arrives in {info.delivery} to {info.label}. Tracked.
       </p>
-      <p className="rounded-lg bg-accent-soft px-4 py-3 text-sm">
+      <p className="rounded-lg bg-doodle-yellow px-4 py-3 text-sm brutal-sm">
         <strong>Undated.</strong> You write the dates, so you can start in any month and skip weeks without wasting pages.
       </p>
     </div>

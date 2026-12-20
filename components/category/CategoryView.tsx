@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import { ProductGrid } from "@/components/product/ProductGrid"
 import { SortSelect } from "@/components/category/SortSelect"
 import { Mascot } from "@/components/art/Mascot"
+import { Sparkle, Squiggle } from "@/components/art/Doodles"
 import { cn } from "@/lib/utils"
 import type { Product } from "@/lib/catalog"
 import type { Locale } from "@/lib/locale"
@@ -16,12 +17,16 @@ export function CategoryView({
   locale, title, intro, chips, products, searchParams,
 }: { locale: Locale; title: string; intro: string; chips?: Chip[]; products: Product[]; searchParams: Search }) {
   return (
-    <div className="container-page pt-12">
+    <div className="container-page pt-12 pb-28">
       <nav aria-label="Breadcrumb" className="mb-6 font-mono text-xs text-muted-foreground">
         <Link href={`/${locale}`} className="hover:text-foreground">Home</Link> / <span>{title}</span>
       </nav>
-      <header className="mb-10 flex flex-col gap-4">
-        <h1 className="text-5xl font-bold md:text-7xl">{title}</h1>
+      <header className="relative mb-10 flex flex-col gap-4">
+        <h1 className="relative self-start text-5xl font-bold md:text-7xl">
+          {title}
+          <Sparkle className="absolute -top-3 -right-8 w-6 text-accent" />
+        </h1>
+        <Squiggle className="w-28 text-accent" />
         <p className="max-w-[56ch] text-lg text-muted-foreground">{intro}</p>
       </header>
       <Suspense fallback={<GridSkeleton />}>
@@ -38,9 +43,9 @@ async function CategoryBody({
   const products = sortProducts(all, sort, locale)
   return (
     <>
-      <div className="sticky top-[6.25rem] z-20 -mx-5 mb-8 flex items-center gap-3 border-y bg-background/95 px-5 py-3 backdrop-blur md:mx-0 md:rounded-full md:border md:px-3">
+      <div className="sticky top-[6.5rem] z-20 -mx-5 mb-10 flex flex-wrap items-center gap-3 border-y-2 border-foreground bg-background/95 px-5 py-3 backdrop-blur md:mx-0 md:rounded-full md:border-2 md:px-3 md:shadow-[3px_3px_0_var(--foreground)]">
           {chips && (
-            <ul className="flex flex-1 gap-1.5 overflow-x-auto" aria-label="Layout">
+            <ul className="flex w-full gap-1.5 overflow-x-auto md:w-auto md:flex-1" aria-label="Layout">
               {chips.map((chip) => (
                 <li key={chip.href}>
                   <Link
@@ -48,7 +53,7 @@ async function CategoryBody({
                     aria-current={chip.active ? "page" : undefined}
                     className={cn(
                       "block rounded-full px-4 py-2 text-sm whitespace-nowrap transition-colors",
-                      chip.active ? "bg-foreground text-primary-foreground" : "hover:bg-secondary",
+                      chip.active ? "bg-foreground font-semibold text-primary-foreground" : "font-medium hover:bg-doodle-yellow",
                     )}
                   >
                     {chip.label}
@@ -57,7 +62,7 @@ async function CategoryBody({
               ))}
             </ul>
           )}
-          <span className="ml-auto hidden font-mono text-xs text-muted-foreground sm:block">{products.length} products</span>
+          <span className="ml-auto hidden font-hand text-sm font-semibold sm:block">{products.length} products</span>
           <SortSelect value={sort} />
         </div>
         {products.length ? (

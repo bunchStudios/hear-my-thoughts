@@ -16,14 +16,14 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
           <InsideSpread kind={spreadsFor(product.layout)[0]} className="w-full drop-shadow-md" title={`Inside pages of ${product.name}`} />
         </div>
         <div className="absolute top-3 left-3 flex gap-1.5">
-          {product.isNew && <span className="eyebrow rounded bg-foreground px-2 py-1 text-[10px] text-accent">New</span>}
+          {product.isNew && <span className="rotate-[-3deg] rounded-full border-2 border-foreground bg-doodle-yellow px-2.5 py-0.5 font-hand text-xs font-bold">new!</span>}
           <StockTag stock={product.stock} />
         </div>
       </div>
       <div className="flex flex-col gap-1 px-2 pb-2">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <h3 className="font-sans text-[15px] font-medium tracking-normal">{product.name}</h3>
-          <span className="text-[15px] font-medium">{formatMoney(product.price[locale], locale)}</span>
+          <span className="tabular text-[15px] font-semibold">{formatMoney(product.price[locale], locale)}</span>
         </div>
         <p className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
           <PageMapIcon layout={product.layout} />
