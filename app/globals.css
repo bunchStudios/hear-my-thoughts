@@ -55,6 +55,7 @@
   --radius-xl: calc(var(--radius) * 1.5);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
@@ -90,24 +91,11 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes drift-up {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-6px) rotate(-2deg); }
 }
-@keyframes float-a {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-8px) rotate(-1.4deg); }
-}
 
-/* Slightly brutalist doodle surfaces: ink outline + hard offset shadow. */
 /* Line-drawn surfaces: 1.5px ink outline, no block shadow (sticker-sheet direction). */
 @utility brutal {
   border: 1.5px solid var(--foreground);
@@ -128,10 +116,6 @@
   letter-spacing: 0;
 }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
 
 /* Hero entrance choreography. Each element sets --d (delay) and, where it tilts, --r (final rotation). */
 @theme {
@@ -142,19 +126,14 @@
   from { opacity: 0; transform: translateY(var(--from-y, 22px)) rotate(var(--r, 0deg)); }
   to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
 }
-@keyframes enter-prop {
-  from { opacity: 0; transform: translateY(70%) rotate(calc(var(--r, 0deg) - 10deg)); }
-  to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
-}
 @keyframes enter-pop {
   0% { opacity: 0; transform: scale(0.6) rotate(calc(var(--r, 0deg) - 20deg)); }
   65% { opacity: 1; transform: scale(1.06) rotate(calc(var(--r, 0deg) + 4deg)); }
   100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
 }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@utility anim-rise { animation: enter-rise 800ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
-@utility anim-prop { animation: enter-prop 1000ms var(--ease-spring) both; animation-delay: var(--d, 0ms); }
-@utility anim-pop { animation: enter-pop 700ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-rise { animation: enter-rise 650ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-pop { animation: enter-pop 550ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 @utility anim-twinkle { animation: twinkle 2.8s ease-in-out infinite; animation-delay: var(--d, 0ms); }
 @utility anim-bob { animation: bob 4.5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
 
@@ -172,15 +151,11 @@
   from { clip-path: inset(100% 0 0 0 round 28px); }
   to { clip-path: inset(0 0 0 0 round 28px); }
 }
-@utility anim-layer { animation: layer-in 1200ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
-@utility anim-wipe { animation: wipe-up 1100ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
-@utility anim-fade { opacity: 0; animation: fade-in 900ms ease forwards; animation-delay: var(--d, 0ms); }
-@utility anim-line { display: block; animation: line-up 1000ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-layer { animation: layer-in 900ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-wipe { animation: wipe-up 850ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-fade { opacity: 0; animation: fade-in 600ms ease forwards; animation-delay: var(--d, 0ms); }
+@utility anim-line { display: block; animation: line-up 800ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 
-@utility bg-dots {
-  background-image: radial-gradient(var(--lilac-line) 1.2px, transparent 1.3px);
-  background-size: 22px 22px;
-}
 @utility bg-ruled {
   background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--lilac-line) 27px 28px);
 }
@@ -191,12 +166,12 @@
     stroke-dasharray: 1600;
     stroke-dashoffset: 1600;
     fill-opacity: 0;
-    animation: draw-stroke 1700ms cubic-bezier(0.45, 0, 0.25, 1) forwards, fill-in 800ms ease forwards;
-    animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + 1000ms);
+    animation: draw-stroke 1100ms cubic-bezier(0.45, 0, 0.25, 1) forwards, fill-in 500ms ease forwards;
+    animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + 650ms);
   }
   .draw-in text {
     opacity: 0;
-    animation: fade-in 600ms ease forwards;
-    animation-delay: calc(var(--d, 0ms) + 1400ms);
+    animation: fade-in 400ms ease forwards;
+    animation-delay: calc(var(--d, 0ms) + 850ms);
   }
 }

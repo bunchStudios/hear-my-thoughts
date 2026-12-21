@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useNewsletter } from "@/hooks/useNewsletter"
+import { STORE_OPEN } from "@/lib/flags"
 
 export function NewsletterForm() {
   const { status, onSubmit } = useNewsletter()
+  if (!STORE_OPEN) return <p className="font-hand text-base font-bold text-doodle-yellow">the shop opens soon!</p>
   if (status === "done") {
     return <p className="font-hand text-base font-bold text-doodle-yellow">noted! [Newsletter provider not connected yet.]</p>
   }

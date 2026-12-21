@@ -10,7 +10,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   return (
     <div
       ref={ref}
-      className={cn("transition-[opacity,transform] duration-700 ease-out", inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0", className)}
+      className={cn("transition-[opacity,transform] duration-600 ease-out", inView ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0", className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

@@ -22,9 +22,9 @@ export function Edit2027({ locale }: { locale: Locale }) {
             <Flower className="absolute bottom-[45%] left-[10%] w-10" />
             <Heart className="absolute top-[30%] right-[18%] w-8 rotate-12" />
             <div className="relative flex w-full max-w-[460px] items-end justify-center">
-              <Diary className="-mr-6 w-[30%] -rotate-6 transition-transform duration-500 ease-out hover:-translate-y-2" />
-              <DeskCalendar className="relative z-10 w-[48%] transition-transform duration-500 ease-out hover:-translate-y-2" />
-              <StickyNotes className="-ml-4 w-[32%] rotate-6 transition-transform duration-500 ease-out hover:-translate-y-2" />
+              <Diary className="-mr-6 w-[30%] -rotate-6 transition-transform duration-300 ease-out hover:-translate-y-2" />
+              <DeskCalendar className="relative z-10 w-[48%] transition-transform duration-300 ease-out hover:-translate-y-2" />
+              <StickyNotes className="-ml-4 w-[32%] rotate-6 transition-transform duration-300 ease-out hover:-translate-y-2" />
             </div>
           </div>
           <div className="flex flex-col justify-center gap-5 border-t-[1.5px] border-foreground bg-cream p-8 md:border-t-0 md:border-l-[1.5px] md:p-14">

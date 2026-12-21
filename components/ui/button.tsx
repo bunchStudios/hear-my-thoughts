@@ -5,18 +5,18 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding whitespace-nowrap transition-all outline-none select-none active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-out outline-none select-none active:not-aria-[haspopup]:scale-97 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-accent text-accent-foreground font-bold uppercase tracking-[0.05em] border-2 border-foreground transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent/90 active:translate-y-0",
+          "bg-accent text-accent-foreground font-bold uppercase tracking-[0.05em] border-2 border-foreground hover:-translate-y-0.5 hover:bg-accent/90",
         accent:
-          "bg-foreground text-primary-foreground font-semibold border-2 border-foreground transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0",
+          "bg-foreground text-primary-foreground font-semibold border-2 border-foreground hover:-translate-y-0.5",
         secondary:
           "bg-secondary text-secondary-foreground font-medium hover:bg-secondary/70",
         outline:
-          "border-2 border-foreground bg-surface text-foreground font-semibold transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-butter-soft active:translate-y-0",
+          "border-2 border-foreground bg-surface text-foreground font-semibold hover:-translate-y-0.5 hover:bg-butter-soft",
         ghost:
           "bg-transparent text-foreground hover:bg-secondary",
         destructive:

@@ -38,7 +38,7 @@ export function ProductTabs({ locale, grids }: { locale: string; grids: Record<C
             ))}
           </div>
         </div>
-        <div role="tabpanel" key={active} className="animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
+        <div role="tabpanel" key={active} className="animate-in fade-in-0 duration-200">
           {grids[active]}
         </div>
         <div className="mt-10 flex justify-center">

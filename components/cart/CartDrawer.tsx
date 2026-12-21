@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
+import { STORE_OPEN } from "@/lib/flags"
 import { Mascot } from "@/components/art/Mascot"
 import { CartLineItem } from "@/components/cart/CartLineItem"
 import { FreeShippingBar } from "@/components/cart/FreeShippingBar"
@@ -52,9 +53,17 @@ export function CartDrawer() {
               <p className="text-xs text-muted-foreground">
                 {info.dutiesIncluded ? "Shipping and duties calculated at checkout." : "Shipping calculated at checkout. Prices include GST."}
               </p>
-              <Button size="lg" className="w-full" render={<Link href={`/${locale}/checkout`} />} nativeButton={false}>
-                Checkout
-              </Button>
+              {STORE_OPEN ? (
+                <Button size="lg" className="w-full" render={<Link href={`/${locale}/checkout`} />} nativeButton={false}>
+                  Checkout
+                </Button>
+              ) : (
+                <p className="rounded-2xl border-[1.5px] border-foreground bg-doodle-yellow px-4 py-3 text-center text-sm">
+                  <span className="font-hand text-base font-extrabold">checkout opens soon!</span>
+                  <br />
+                  Your cart is saved on this device until then.
+                </p>
+              )}
             </SheetFooter>
           </>
         )}
