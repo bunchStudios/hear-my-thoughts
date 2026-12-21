@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/theme.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-doodle-yellow: var(--doodle-yellow);
+  --color-doodle-lime: var(--doodle-lime);
+  --color-doodle-pink: var(--doodle-pink);
+  --color-doodle-sky: var(--doodle-sky);
+  --color-doodle-lilac: var(--doodle-lilac);
+  --color-lilac: var(--lilac);
+  --color-lilac-line: var(--lilac-line);
+  --color-lilac-ink: var(--lilac-ink);
+  --color-pink-ink: var(--pink-ink);
+  --color-star-ink: var(--star-ink);
+  --color-cream: var(--cream);
+  --color-peach: var(--peach);
+  --color-sky-soft: var(--sky-soft);
+  --color-lime-soft: var(--lime-soft);
+  --color-butter-soft: var(--butter-soft);
+  --color-ink-soft: var(--ink-soft);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-input: var(--input);
+
+  --font-sans: var(--font-geist);
+  --font-heading: var(--font-bricolage);
+  --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-shantell);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { background: var(--background); color: var(--foreground); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.03em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--foreground); outline-offset: 3px; border-radius: 4px; }
+  .bg-foreground :focus-visible, footer :focus-visible { outline-color: var(--doodle-yellow); }
+  ::selection { background: var(--doodle-yellow); color: var(--foreground); }
+  html { caret-color: var(--accent); scrollbar-color: var(--foreground) var(--background); accent-color: var(--accent); }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+
+/* Line-drawn surfaces: 1.5px ink outline, no block shadow (sticker-sheet direction). */
+@utility brutal {
+  border: 1.5px solid var(--foreground);
+}
+@utility brutal-sm {
+  border: 1.5px solid var(--foreground);
+}
+@utility brutal-hover {
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -14px rgba(107, 79, 216, .35); }
+  }
+  &:active { transform: translateY(0); }
+}
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-variation-settings: "BNCE" 40, "INFM" 30;
+  letter-spacing: 0;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+/* Hero entrance choreography. Each element sets --d (delay) and, where it tilts, --r (final rotation). */
+@theme {
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes enter-rise {
+  from { opacity: 0; transform: translateY(var(--from-y, 22px)) rotate(var(--r, 0deg)); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+}
+@keyframes enter-pop {
+  0% { opacity: 0; transform: scale(0.6) rotate(calc(var(--r, 0deg) - 20deg)); }
+  65% { opacity: 1; transform: scale(1.06) rotate(calc(var(--r, 0deg) + 4deg)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+}
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@utility anim-rise { animation: enter-rise 650ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-pop { animation: enter-pop 550ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-twinkle { animation: twinkle 2.8s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+@utility anim-bob { animation: bob 4.5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+
+/* ---- Hero "constructed" build (2026-12-21 v2) ----
+   Phase 1 layers → phase 2 text → phase 3 props drawn line by line, then coloured in → phase 4 stickers and doodles. */
+@keyframes draw-stroke { to { stroke-dashoffset: 0; } }
+@keyframes fill-in { to { fill-opacity: 1; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes line-up { from { transform: translateY(108%); } to { transform: translateY(0); } }
+@keyframes layer-in {
+  from { opacity: 0; transform: scale(0.85) rotate(var(--r, 0deg)); }
+  to { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+}
+@keyframes wipe-up {
+  from { clip-path: inset(100% 0 0 0 round 28px); }
+  to { clip-path: inset(0 0 0 0 round 28px); }
+}
+@utility anim-layer { animation: layer-in 900ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-wipe { animation: wipe-up 850ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@utility anim-fade { opacity: 0; animation: fade-in 600ms ease forwards; animation-delay: var(--d, 0ms); }
+@utility anim-line { display: block; animation: line-up 800ms var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+
+@utility bg-ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--lilac-line) 27px 28px);
+}
+
+@layer components {
+  /* Line drawing: every outline draws on, then its colour fills in. Set --d on the wrapper. */
+  .draw-in :is(path, rect, circle, ellipse, polygon):not(pattern *) {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    fill-opacity: 0;
+    animation: draw-stroke 1100ms cubic-bezier(0.45, 0, 0.25, 1) forwards, fill-in 500ms ease forwards;
+    animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + 650ms);
+  }
+  .draw-in text {
+    opacity: 0;
+    animation: fade-in 400ms ease forwards;
+    animation-delay: calc(var(--d, 0ms) + 850ms);
+  }
+}
