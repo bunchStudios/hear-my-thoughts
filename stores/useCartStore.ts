@@ -11,6 +11,7 @@ type CartState = {
   add: (slug: string, coverId: string, qty?: number) => void
   setQty: (slug: string, coverId: string, qty: number) => void
   remove: (slug: string, coverId: string) => void
+  clear: () => void
   open: () => void
   setOpen: (open: boolean) => void
 }
@@ -35,6 +36,7 @@ export const useCartStore = create<CartState>()(
           lines: s.lines.map((l) => (same(l, slug, coverId) ? { ...l, qty: Math.max(1, Math.min(qty, 10)) } : l)),
         })),
       remove: (slug, coverId) => set((s) => ({ lines: s.lines.filter((l) => !same(l, slug, coverId)) })),
+      clear: () => set({ lines: [] }),
       open: () => set({ isOpen: true }),
       setOpen: (isOpen) => set({ isOpen }),
     }),
