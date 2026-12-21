@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader"
 import { SiteFooter } from "@/components/site/SiteFooter"
 import { CartDrawer } from "@/components/cart/CartDrawer"
 import { Toaster } from "@/components/ui/sonner"
+import { SearchSheet } from "@/components/search/SearchSheet"
 
 export function MainLayout({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function MainLayout({ locale, children }: { locale: Locale; children: Rea
       <main id="main" className="overflow-x-clip">{children}</main>
       <SiteFooter locale={locale} />
       <CartDrawer />
+      <SearchSheet locale={locale} />
       <Toaster position="bottom-center" />
     </>
   )

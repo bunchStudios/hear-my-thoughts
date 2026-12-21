@@ -43,7 +43,7 @@ async function CategoryBody({
   const products = sortProducts(all, sort, locale)
   return (
     <>
-      <div className="sticky top-16 sm:top-20 lg:top-[8.3rem] z-20 -mx-5 mb-10 flex flex-wrap items-center gap-3 border-y-[1.5px] border-foreground bg-background/95 px-5 py-3 backdrop-blur md:mx-0 md:rounded-full md:border-[1.5px] md:px-3">
+      <div className="sticky top-[3.75rem] sm:top-[4.1rem] lg:top-[6.6rem] z-20 -mx-5 mb-10 flex flex-wrap items-center gap-3 border-y-[1.5px] border-foreground bg-background/95 px-5 py-3 backdrop-blur md:mx-0 md:rounded-full md:border-[1.5px] md:px-3">
           {chips && (
             <ul className="flex w-full gap-1.5 overflow-x-auto md:w-auto md:flex-1" aria-label="Layout">
               {chips.map((chip) => (

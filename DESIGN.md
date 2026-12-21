@@ -65,18 +65,21 @@ Accent pick: tomato over sunflower (side-by-side 2026-12-20). Tomato reads stron
 Approved design: board `Landing.dc.html` on the Hear My Thoughts design canvas (Style D).
 
 - **Surfaces:** white page, lilac `--lilac` hero and how-it-works band, `--surface-sunk` (#faf7ff) wash for the category section. Lines are 1.5px ink (`brutal` / `brutal-sm`); no hard block shadows anywhere. Hover lifts cards 4px with a soft lilac shadow.
-- **Header:** yellow handwritten bar, white header with centred wordmark, search left, region/account/cart right, nav row under a `--lilac-line` rule. "New for 2027" is `--lilac-ink`. Region picker moves into the menu below `sm`.
+- **Header:** slim (≈130px on desktop): yellow handwritten bar, white header with centred wordmark, search left, region/account/cart right, nav row under a `--lilac-line` rule. "New for 2027" is `--lilac-ink`. Region picker moves into the menu below `sm`.
 - **Buttons:** primary is a tomato pill, ink text, 2px ink border, uppercase. Outline is a white pill. Press lifts 2px on hover only.
 - **Section titles:** `HandTitle` (Shantell, lilac or pink ink, yellow stars, tomato underline). Use it for landing sections only; inner pages keep Bricolage titles.
 - **Product cards:** white, 20px radius, square pastel well (`WELL` per layout), product photo if `image` is set, else the drawn cover with the inside spread on hover. Name, meta, price, full-width "Add to cart".
 - **Hero props:** `components/art/Props.tsx` holds the drawn desk calendar, diary, sticky notes, washi roll, mug and pencil. Original drawings; keep the 3px ink line.
 
 ### Motion
-- **Hero load (one-shot):** eyebrow → H1 line 1 → H1 line 2 → sub → CTAs rise in 80ms steps (800ms, `--ease-out-expo`); desk props rise from below with a small spring overshoot from 420ms, 60ms apart; stickers pop and settle at their tilt from 820ms; small doodles last. Everything is clickable as soon as it is visible.
+- **Hero build (one-shot, ~5s, "being constructed"):** (1) layers 0–1.3s: dotted paper fades in, peach/butter/sky cut-outs scale in, the ruled desk mat wipes up; (2) text 1.1–2.4s: eyebrow fades, headline lines unmask upward, sub and buttons rise; (3) props 2.2–4.8s: each prop's outlines draw on (`draw-in`, stroke-dashoffset) and then its colours fill in, 250ms apart; (4) 3.9–4.9s: stickers stick on, small doodles draw around. Text is readable by ~2.4s and everything is clickable as soon as it shows.
 - **Idle:** one sticker bobs, the eyebrow sparkles twinkle. Nothing else loops.
 - **Scroll:** `Reveal` fades cards up once, 70–90ms stagger within a row. Tabs crossfade (300ms).
 - **Reduced motion:** all entrances resolve to their end state instantly; loops stop.
-- Utilities: `anim-rise`, `anim-prop`, `anim-pop`, `anim-twinkle`, `anim-bob` in `globals.css`, driven by `--d` (delay) and `--r` (final rotation).
+- Utilities: `anim-layer`, `anim-wipe`, `anim-fade`, `anim-line`, `anim-rise`, `anim-pop`, `anim-twinkle`, `anim-bob`, and the `.draw-in` wrapper in `globals.css`, driven by `--d` (delay) and `--r` (final rotation).
 
 ### Imagery rule
 The sample photos used on the design canvas are another brand's products. They must never be committed or shipped. Real product photos go in `public/products/` and are referenced via `Product.image`.
+
+### Search
+Search icon (and `/` or Cmd/Ctrl+K) opens a top panel with live results (`SearchSheet`, `useSearchStore`, `lib/search.ts`); Enter goes to `/[locale]/search?q=`. Matching is client-side over the catalogue for now; move it to the backend when products come from the database.
