@@ -1,4 +1,5 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { HandTitle } from "@/components/home/HandTitle"
 import { LOCALE_INFO, formatMoney, type Locale } from "@/lib/locale"
 
 export function Faq({ locale }: { locale: Locale }) {
@@ -13,13 +14,11 @@ export function Faq({ locale }: { locale: Locale }) {
     { q: "What if my order arrives damaged?", a: "Email us within [X] days of delivery with a photo and we'll replace it or refund you." },
   ]
   return (
-    <section className="container-page grid gap-10 py-24 lg:grid-cols-[1fr_1.4fr]">
-      <div className="flex flex-col gap-4">
-        <h2 className="text-4xl font-bold md:text-5xl">Before you order.</h2>
-      </div>
-      <Accordion className="flex flex-col gap-3">
+    <section aria-labelledby="faq-title" className="container-page py-20 md:py-24">
+      <HandTitle id="faq-title">questions?</HandTitle>
+      <Accordion className="mx-auto mt-12 flex max-w-3xl flex-col gap-3">
         {items.map((item) => (
-          <AccordionItem key={item.q} value={item.q} className="rounded-xl bg-surface px-5 brutal-sm not-last:border-2">
+          <AccordionItem key={item.q} value={item.q} className="rounded-2xl bg-surface px-5 brutal-sm not-last:border-[1.5px] data-[open]:bg-butter-soft">
             <AccordionTrigger className="py-5 text-left text-lg font-medium">{item.q}</AccordionTrigger>
             <AccordionContent>
               <p className="max-w-[60ch] pb-5 text-muted-foreground">{item.a}</p>

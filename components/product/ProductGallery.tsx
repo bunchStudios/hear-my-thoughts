@@ -25,11 +25,11 @@ export function ProductGallery({ product }: { product: Product }) {
     <div className="flex flex-col gap-3 lg:sticky lg:top-28">
       <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-doodle-sky p-[6%] brutal">
         {slide.type === "spread" ? (
-          <InsideSpread key={slide.kind} kind={slide.kind} className="w-full animate-in fade-in-0 drop-shadow-[5px_5px_0_var(--foreground)] duration-200" title={`${product.name}: ${SPREAD_LABEL[slide.kind]}`} />
+          <InsideSpread key={slide.kind} kind={slide.kind} className="w-full animate-in fade-in-0 drop- duration-200" title={`${product.name}: ${SPREAD_LABEL[slide.kind]}`} />
         ) : (
           <CoverArt product={product} cover={cover} className="absolute inset-0 animate-in fade-in-0 duration-200" />
         )}
-        <span className="absolute top-4 left-4 -rotate-2 rounded-full border-2 border-foreground bg-doodle-yellow px-3 py-1 font-hand text-sm font-bold">
+        <span className="absolute top-4 left-4 -rotate-2 rounded-full border-[1.5px] border-foreground bg-doodle-yellow px-3 py-1 font-hand text-sm font-bold">
           {slide.type === "spread" ? SPREAD_LABEL[slide.kind] : `Cover · ${cover.name}`}
         </span>
       </div>
@@ -43,7 +43,7 @@ export function ProductGallery({ product }: { product: Product }) {
               aria-current={i === active}
               className={cn(
                 "h-16 w-24 rounded-md border-2 bg-surface-sunk p-1.5 transition hover:bg-surface-sunk",
-                i === active ? "border-foreground shadow-[2px_2px_0_var(--foreground)]" : "border-foreground/25 opacity-75 hover:opacity-100",
+                i === active ? "border-foreground" : "border-foreground/25 opacity-75 hover:opacity-100",
               )}
             >
               {s.type === "spread" ? <InsideSpread kind={s.kind} className="size-full" /> : <CoverArt product={product} cover={cover} className="size-full bg-transparent" />}

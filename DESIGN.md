@@ -59,3 +59,24 @@ Accent pick: tomato over sunflower (side-by-side 2026-12-20). Tomato reads stron
 ## Open
 - Final mascot drawing.
 - Real per-product GSM, pen-test photos, delivery windows, price list.
+
+## Sticker-sheet direction (approved 2026-12-21, replaces the doodle-brutalist look)
+
+Approved design: board `Landing.dc.html` on the Hear My Thoughts design canvas (Style D).
+
+- **Surfaces:** white page, lilac `--lilac` hero and how-it-works band, `--surface-sunk` (#faf7ff) wash for the category section. Lines are 1.5px ink (`brutal` / `brutal-sm`); no hard block shadows anywhere. Hover lifts cards 4px with a soft lilac shadow.
+- **Header:** yellow handwritten bar, white header with centred wordmark, search left, region/account/cart right, nav row under a `--lilac-line` rule. "New for 2027" is `--lilac-ink`. Region picker moves into the menu below `sm`.
+- **Buttons:** primary is a tomato pill, ink text, 2px ink border, uppercase. Outline is a white pill. Press lifts 2px on hover only.
+- **Section titles:** `HandTitle` (Shantell, lilac or pink ink, yellow stars, tomato underline). Use it for landing sections only; inner pages keep Bricolage titles.
+- **Product cards:** white, 20px radius, square pastel well (`WELL` per layout), product photo if `image` is set, else the drawn cover with the inside spread on hover. Name, meta, price, full-width "Add to cart".
+- **Hero props:** `components/art/Props.tsx` holds the drawn desk calendar, diary, sticky notes, washi roll, mug and pencil. Original drawings; keep the 3px ink line.
+
+### Motion
+- **Hero load (one-shot):** eyebrow → H1 line 1 → H1 line 2 → sub → CTAs rise in 80ms steps (800ms, `--ease-out-expo`); desk props rise from below with a small spring overshoot from 420ms, 60ms apart; stickers pop and settle at their tilt from 820ms; small doodles last. Everything is clickable as soon as it is visible.
+- **Idle:** one sticker bobs, the eyebrow sparkles twinkle. Nothing else loops.
+- **Scroll:** `Reveal` fades cards up once, 70–90ms stagger within a row. Tabs crossfade (300ms).
+- **Reduced motion:** all entrances resolve to their end state instantly; loops stop.
+- Utilities: `anim-rise`, `anim-prop`, `anim-pop`, `anim-twinkle`, `anim-bob` in `globals.css`, driven by `--d` (delay) and `--r` (final rotation).
+
+### Imagery rule
+The sample photos used on the design canvas are another brand's products. They must never be committed or shipped. Real product photos go in `public/products/` and are referenced via `Product.image`.

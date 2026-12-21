@@ -43,8 +43,8 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
               aria-label={c.name}
               onClick={() => setCover(c.id)}
               className={cn(
-                "size-10 rounded-full border-2 border-foreground p-0 transition-transform hover:opacity-90",
-                c.id === cover.id ? "-translate-y-0.5 shadow-[2px_3px_0_var(--foreground)]" : "",
+                "size-10 rounded-full border-[1.5px] border-foreground p-0 transition-transform hover:opacity-90",
+                c.id === cover.id ? "-translate-y-0.5" : "",
               )}
               style={{ backgroundColor: c.hex }}
             />
@@ -53,7 +53,7 @@ export function BuyBox({ product, locale }: { product: Product; locale: Locale }
       </fieldset>
 
       <div className="flex gap-3">
-        <div className="flex items-center rounded-full border-2 border-foreground bg-surface">
+        <div className="flex items-center rounded-full border-[1.5px] border-foreground bg-surface">
           <Button variant="ghost" size="icon" aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty((q) => q - 1)}>
             <Minus className="size-4" />
           </Button>

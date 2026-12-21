@@ -1,12 +1,12 @@
 /* Hear My Thoughts — the ONLY place colour values live. Names are stable contracts. */
 :root {
-  --background: #f6f4ef;          /* off-white paper */
+  --background: #ffffff;          /* page */
   --foreground: #141414;          /* ink */
   --surface: #ffffff;             /* cards, drawers */
-  --surface-sunk: #eeebe3;        /* image wells, product stage */
-  --muted-foreground: #5c5850;    /* secondary text (7.1:1 on background) */
+  --surface-sunk: #faf7ff;        /* image wells, soft section wash */
+  --muted-foreground: #5c5850;    /* secondary text (7.1:1 on white) */
   --subtle-foreground: #6f6a60;   /* captions (4.9:1 on background) */
-  --border: #dfdad0;
+  --border: #e4dfd5;
   --border-strong: #141414;
 
   --primary: #141414;             /* main buttons: ink */
@@ -23,6 +23,19 @@
   --doodle-pink: #ffc2d1;
   --doodle-sky: #9fd0ff;
   --doodle-lilac: #cdb8ff;
+
+  /* Sticker-sheet direction (approved 2026-12-21) */
+  --lilac: #efe7ff;               /* hero, how-it-works band */
+  --lilac-line: #d9ccf5;          /* section rules on lilac */
+  --lilac-ink: #6b4fd8;           /* handwritten titles, nav highlight (5.6:1 on white) */
+  --pink-ink: #c43f6b;            /* handwritten titles on white (4.9:1) */
+  --star-ink: #2f3a8f;            /* outline stars */
+  --cream: #fff1a8;               /* 2027 edit panel */
+  --peach: #ffe1d8;               /* image wells */
+  --sky-soft: #dceeff;
+  --lime-soft: #eef6d2;
+  --butter-soft: #fff4bf;
+  --ink-soft: #3f3b35;            /* body copy on tints */
 
   --success: #2f7d4f;
   --destructive: #c4321b;

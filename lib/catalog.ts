@@ -27,6 +27,19 @@ export type Product = {
   blurb: string
   stock: number
   isNew?: boolean
+  /** Product photo path (e.g. /products/<slug>.webp). Until real photos exist, the drawn cover is shown. */
+  image?: string
+}
+
+/** Pastel image-well colour per layout, from the sticker-sheet palette. */
+export const WELL: Record<Layout, string> = {
+  weekly: "var(--peach)",
+  daily: "var(--sky-soft)",
+  monthly: "var(--butter-soft)",
+  "dot-grid": "var(--lime-soft)",
+  lined: "var(--lilac)",
+  plain: "var(--peach)",
+  guided: "#ffe3ec",
 }
 
 export const COVERS: Record<string, Cover> = {

@@ -5,6 +5,7 @@ import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { NAV } from "@/lib/nav"
+import { LocalePicker } from "@/components/site/LocalePicker"
 import type { Locale } from "@/lib/locale"
 
 export function MobileNav({ locale }: { locale: Locale }) {
@@ -24,6 +25,10 @@ export function MobileNav({ locale }: { locale: Locale }) {
             </SheetClose>
           ))}
         </nav>
+        <div className="flex items-center justify-between px-4 pt-6 sm:hidden">
+          <span className="text-sm text-muted-foreground">Region and currency</span>
+          <LocalePicker locale={locale} />
+        </div>
       </SheetContent>
     </Sheet>
   )

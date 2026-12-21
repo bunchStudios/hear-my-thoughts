@@ -1,10 +1,11 @@
 import { Mascot } from "@/components/art/Mascot"
+import { cn } from "@/lib/utils"
 
-export function Wordmark() {
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className="flex items-center gap-2">
-      <Mascot className="h-6 w-auto sm:h-7" />
-      <span className="font-heading text-base sm:text-[1.15rem] whitespace-nowrap font-bold tracking-tight">hear my thoughts</span>
+    <span className={cn("flex items-center gap-2", className)}>
+      <Mascot className="h-7 w-auto sm:h-10" />
+      <span className="whitespace-nowrap font-hand text-lg font-extrabold sm:text-[1.6rem]">hear my thoughts</span>
     </span>
   )
 }

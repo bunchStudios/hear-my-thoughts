@@ -1,49 +1,72 @@
 import Link from "next/link"
+import type { CSSProperties, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
-import { InsideSpread } from "@/components/art/InsideSpread"
-import { CoverArt } from "@/components/art/CoverArt"
-import { Mascot } from "@/components/art/Mascot"
-import { CurlyArrow, Heart, Scribble, Sparkle, Star, Sticker, Tape } from "@/components/art/Doodles"
-import { getProduct, COVERS } from "@/lib/catalog"
-import { LOCALE_INFO, type Locale } from "@/lib/locale"
+import { Bow, Butterfly, Flower, Heart, Sparkle, Sticker } from "@/components/art/Doodles"
+import { DeskCalendar, Diary, Mug, Pencil, StickyNotes, WashiRoll } from "@/components/art/Props"
+import { cn } from "@/lib/utils"
+import type { Locale } from "@/lib/locale"
+
+type Motion = { d: number; r?: number }
+const vars = ({ d, r = 0 }: Motion) => ({ "--d": `${d}ms`, "--r": `${r}deg` }) as CSSProperties
+
+/** Desk props rise from below the fold, one after another, and settle with a small overshoot. */
+const PROPS: { node: ReactNode; className: string; motion: Motion }[] = [
+  { node: <WashiRoll className="w-full" />, className: "left-[1%] bottom-[8%] w-[15%]", motion: { d: 420, r: -8 } },
+  { node: <Diary className="w-full" />, className: "left-[14%] -bottom-[16%] w-[19%]", motion: { d: 480, r: -9 } },
+  { node: <DeskCalendar className="w-full" />, className: "left-[35%] -bottom-[6%] w-[30%]", motion: { d: 540, r: 0 } },
+  { node: <StickyNotes className="w-full" />, className: "left-[63%] -bottom-[4%] w-[22%]", motion: { d: 600, r: 5 } },
+  { node: <Mug className="w-full" />, className: "left-[86%] bottom-[2%] w-[12%]", motion: { d: 660, r: 0 } },
+  { node: <Pencil className="w-full" />, className: "left-[27%] bottom-[3%] w-[15%]", motion: { d: 720, r: -14 } },
+]
+
+const STICKERS: { text: string; color: string; className: string; motion: Motion; bob?: boolean }[] = [
+  { text: "start any day!", color: "var(--doodle-yellow)", className: "left-[3%] top-[70%] size-16 md:left-[2%] md:top-[9%] md:size-30", motion: { d: 820, r: -12 }, bob: true },
+  { text: "no wasted pages", color: "var(--doodle-pink)", className: "right-[3%] top-[71%] size-16 md:right-[3%] md:top-[12%] md:size-31", motion: { d: 900, r: 10 } },
+  { text: "made in India", color: "var(--doodle-lime)", className: "left-[7%] top-[48%] hidden size-28 lg:grid", motion: { d: 980, r: 8 } },
+  { text: "undated!", color: "var(--doodle-sky)", className: "right-[8%] top-[50%] hidden size-25 lg:grid", motion: { d: 1060, r: -8 } },
+]
 
 export function Hero({ locale }: { locale: Locale }) {
-  const weekly = getProduct("undated-weekly-planner-a5")!
-  const info = LOCALE_INFO[locale]
   return (
-    <section className="container-page grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[1fr_1.1fr] lg:pt-16">
-      <div className="relative flex flex-col items-start gap-6">
-        <h1 className="text-[clamp(3rem,7vw,6rem)] leading-[0.92] font-bold">
-          The planner you&apos;ll <Scribble>actually</Scribble> finish.
+    <section className="relative overflow-hidden border-b border-lilac-line bg-lilac">
+      <div className="container-page relative flex flex-col items-center gap-5 pt-10 text-center md:pt-14">
+        <p className="anim-rise flex items-center gap-2.5 font-hand text-xl font-extrabold text-lilac-ink md:text-2xl" style={vars({ d: 0 })}>
+          <Sparkle className="anim-twinkle size-5 text-accent md:size-6" />
+          planners with a little personality
+          <Sparkle className="anim-twinkle size-5 text-accent md:size-6 [--d:1.4s]" />
+        </p>
+        <h1 className="max-w-[13ch] text-[clamp(2.7rem,7.4vw,5.1rem)] leading-[0.95] font-extrabold">
+          <span className="anim-rise inline-block" style={vars({ d: 80 })}>The planner you&apos;ll</span>{" "}
+          <span className="anim-rise inline-block" style={vars({ d: 160 })}>actually finish.</span>
         </h1>
-        <p className="max-w-[44ch] text-lg text-muted-foreground">
-          Undated planners with the inside pages shown before you buy, and the paper weight listed on every product.{" "}
-          {info.dutiesIncluded ? "Shipped from India with duties included." : "Pay with UPI."}
+        <p className="anim-rise max-w-[46ch] text-lg text-ink-soft" style={vars({ d: 260 })}>
+          Undated planners, notebooks and diaries with the inside pages shown before you buy.
         </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <Button size="lg" render={<Link href="#layouts" />} nativeButton={false}>Pick your layout</Button>
-          <Button size="lg" variant="outline" render={<Link href={`/${locale}/compare-layouts`} />} nativeButton={false}>Compare layouts</Button>
+        <div className="anim-rise flex flex-wrap justify-center gap-3" style={vars({ d: 340 })}>
+          <Button size="lg" render={<Link href={`/${locale}/planners`} />} nativeButton={false}>Shop planners</Button>
+          <Button size="lg" variant="outline" render={<Link href="#launched" />} nativeButton={false}>See what&apos;s new</Button>
         </div>
-        <p className="flex items-center gap-2 font-hand text-base font-semibold">
-          <Heart className="w-5" /> planners, notebooks &amp; diaries, made in India
-        </p>
-        <Star className="absolute -top-2 right-[6%] hidden w-10 rotate-12 md:block" />
-      </div>
 
-      <div className="relative aspect-[5/4] w-full rounded-xl bg-doodle-sky brutal">
-        <div className="absolute top-[12%] left-[6%] w-[80%] -rotate-2 animate-[float-a_7s_ease-in-out_infinite] motion-reduce:animate-none">
-          <Tape className="-top-3 left-[8%] -rotate-6" color="var(--doodle-pink)" />
-          <Tape className="-top-3 right-[10%] rotate-3" />
-          <InsideSpread kind="weekly" className="w-full drop-shadow-[6px_6px_0_var(--foreground)]" title="Weekly spread inside the Undated Weekly Planner" />
+        <div className="relative mt-24 aspect-[1040/290] w-[140%] max-w-[1040px] shrink-0 sm:mt-8 sm:w-full md:mt-10" aria-label="A desk with a calendar, a diary, sticky notes, washi tape, a pencil and a mug" role="img">
+          {PROPS.map((p, i) => (
+            <div key={i} className={cn("anim-prop absolute", p.className)} style={vars(p.motion)}>
+              {p.node}
+            </div>
+          ))}
         </div>
-        <CoverArt product={weekly} cover={COVERS.tomato} className="absolute right-[3%] bottom-[5%] aspect-[3/4] w-[34%] rotate-3 bg-transparent" />
-        <Mascot className="absolute -top-10 right-[14%] w-[22%] animate-[bob_3.2s_ease-in-out_infinite] motion-reduce:animate-none" title="Hear My Thoughts horse" />
-        <Sparkle className="absolute top-[4%] right-[42%] w-6 text-accent" />
-        <Sparkle className="absolute top-[14%] right-[6%] w-4 text-foreground" />
-        
-        <Sticker className="absolute -bottom-8 -left-6 size-28 md:size-32" spin>start any day!</Sticker>
-        <p className="absolute right-[38%] -bottom-12 hidden rotate-[-4deg] font-hand text-lg font-semibold md:block">no wasted pages</p>
-        <CurlyArrow className="absolute right-[30%] -bottom-6 hidden w-16 rotate-[200deg] md:block" />
+
+        {STICKERS.map((s) => (
+          <div key={s.text} className={cn("anim-pop absolute grid", s.className)} style={vars(s.motion)}>
+            <div className={cn("size-full", s.bob && "anim-bob [--d:1.6s]")}>
+              <Sticker color={s.color} className="size-full">{s.text}</Sticker>
+            </div>
+          </div>
+        ))}
+
+        <Butterfly className="anim-pop absolute top-[6%] left-[20%] hidden w-14 lg:block" style={vars({ d: 1100, r: -14 })} />
+        <Heart className="anim-pop absolute top-[7%] right-[22%] hidden w-9 lg:block" style={vars({ d: 1140, r: 12 })} />
+        <Bow className="anim-pop absolute top-[40%] left-[24%] hidden w-14 lg:block" style={vars({ d: 1180, r: -6 })} />
+        <Flower className="anim-pop absolute top-[40%] right-[24%] hidden w-10 lg:block" style={vars({ d: 1220, r: 10 })} />
       </div>
     </section>
   )

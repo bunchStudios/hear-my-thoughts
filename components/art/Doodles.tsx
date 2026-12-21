@@ -38,9 +38,9 @@ export function CurlyArrow({ className, style }: { className?: string; style?: C
   )
 }
 
-export function Heart({ className }: { className?: string }) {
+export function Heart({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 40 36" className={className} aria-hidden>
+    <svg viewBox="0 0 40 36" className={className} aria-hidden style={style}>
       <path d="M20 33 C6 23 2 16 4 10 C6 3 15 2 20 10 C25 2 34 3 36 10 C38 16 34 23 20 33 Z" {...stroke} fill="var(--doodle-pink)" />
     </svg>
   )
@@ -102,5 +102,42 @@ export function WavyEdge({ from, to, flip = false, className }: { from: string; 
         />
       </svg>
     </div>
+  )
+}
+
+const ink = { stroke: "var(--foreground)", strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const }
+
+export function Butterfly({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <svg viewBox="0 0 64 52" className={className} style={style} aria-hidden>
+      <path d="M32 26 C20 4 4 6 6 20 C8 30 20 30 32 26 Z" fill="var(--doodle-lilac)" {...ink} />
+      <path d="M32 26 C44 4 60 6 58 20 C56 30 44 30 32 26 Z" fill="var(--doodle-lilac)" {...ink} />
+      <path d="M32 28 C22 34 14 46 22 48 C28 49 31 40 32 28 Z" fill="var(--doodle-pink)" {...ink} />
+      <path d="M32 28 C42 34 50 46 42 48 C36 49 33 40 32 28 Z" fill="var(--doodle-pink)" {...ink} />
+      <path d="M32 14 V40 M32 14 L27 6 M32 14 L37 6" fill="none" {...ink} />
+    </svg>
+  )
+}
+
+export function Bow({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <svg viewBox="0 0 64 44" className={className} style={style} aria-hidden>
+      <path d="M32 20 C20 6 6 6 6 18 C6 30 20 30 32 20 Z" fill="var(--doodle-pink)" {...ink} />
+      <path d="M32 20 C44 6 58 6 58 18 C58 30 44 30 32 20 Z" fill="var(--doodle-pink)" {...ink} />
+      <path d="M30 22 L20 40 M34 22 L44 40" fill="none" {...ink} />
+      <circle cx="32" cy="20" r="5" fill="var(--accent)" {...ink} />
+    </svg>
+  )
+}
+
+export function Flower({ className, style }: { className?: string; style?: CSSProperties }) {
+  const petals = Array.from({ length: 6 }, (_, i) => (i * 360) / 6)
+  return (
+    <svg viewBox="0 0 48 48" className={className} style={style} aria-hidden>
+      {petals.map((a) => (
+        <ellipse key={a} cx="24" cy="12" rx="6.5" ry="9" fill="var(--doodle-yellow)" transform={`rotate(${a} 24 24)`} {...ink} />
+      ))}
+      <circle cx="24" cy="24" r="6" fill="var(--accent)" {...ink} />
+    </svg>
   )
 }
